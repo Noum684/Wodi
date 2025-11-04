@@ -1,0 +1,7 @@
+{
+  "name": "wodi-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
