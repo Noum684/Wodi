@@ -1,0 +1,55 @@
+<ion-header class="home-header">
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-icon name="location" class="header-location-icon"></ion-icon>
+    </ion-buttons>
+
+    <ion-title class="header-title">
+      {{ currentLocation || 'Localisation en cours…' }}
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" (click)="toggleMenu()">
+        <ion-icon name="menu-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+
+  <!-- Dashboard principal -->
+  <div class="dashboard-container">
+
+    <h2 class="dashboard-title">Bonjour {{ username }}</h2>
+    <p class="dashboard-sub">Prête pour une nouvelle course aujourd’hui ?</p>
+
+    <!-- Actions rapides -->
+    <div class="quick-actions">
+      
+      <ion-card class="action-card" (click)="goToLocation()">
+        <ion-icon name="navigate-circle-outline"></ion-icon>
+        <h3>Choisir location</h3>
+        <p>Définir point de départ</p>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="openHistory()">
+        <ion-icon name="time-outline"></ion-icon>
+        <h3>Historique</h3>
+        <p>Voir vos trajets</p>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="openWallet()">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <h3>Portefeuille</h3>
+        <p>Solde, top-up</p>
+      </ion-card>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Plan & Itinéraire</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="controls ion-padding">
+    <ion-item>
+      <ion-input id="start" placeholder="Position actuelle" readonly></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input id="end" placeholder="Point d'arrivée"></ion-input>
+    </ion-item>
+    <ion-button expand="block" (click)="calculateRoute()">Obtenir l’itinéraire</ion-button>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- Modale info trajet -->
+  <ion-modal [isOpen]="showModal" (willDismiss)="closeModal()">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <h3 class="ion-text-center">Sélectionnez le type de transport</h3>
+
+        <div class="radio-inputs">
+          <label *ngFor="let type of transports">
+            <input
+              class="radio-input"
+              type="radio"
+              name="transport"
+              [value]="type.value"
+              [(ngModel)]="selectedTransport"
+              (change)="updatePrice()"
+            />
+            <span class="radio-tile">
+              <span class="radio-icon">
+                <img [src]="type.icon" style="width: 40px;" />
+              </span>
+              <span class="radio-label">{{ type.label }}</span>
+            </span>
+          </label>
+        </div>
+
+        <ion-list>
+          <ion-item>Distance : {{ distance | number : '1.2-2' }} km</ion-item>
+          <ion-item>Durée : {{ duration }}</ion-item>
+          <ion-item color="light">
+            <strong>Prix estimé : {{ price }} FCFA</strong>
+          </ion-item>
+        </ion-list>
+
+        <ion-footer class="ion-text-center">
+          <ion-button color="medium" (click)="closeModal()">Fermer</ion-button>
+          <ion-button color="primary" (click)="validateRide()">Valider</ion-button>
+        </ion-footer>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

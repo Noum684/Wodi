@@ -1,2 +1,139 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+/* ========= variables.scss - WODI (Ionic Modern Urban Theme) ========= */
+
+/* Palette */
+:root {
+  --ion-color-primary: #ffcc00;    /* Jaune signature */
+  --ion-color-primary-rgb: 255, 204, 0;
+
+  --ion-color-secondary: #0a0a0a;  /* Noir profond */
+  --ion-color-light: #ffffff;       /* Blanc pur */
+  --ion-color-medium: #e5e5e5;      /* Gris urbain */
+  --ion-color-dark: #1c1c1c;        /* Fond sombre */
+  --ion-color-tertiary: #1a1a1a;    /* Gris très foncé pour cartes et listes */
+  --ion-color-success: #28a745;     /* succès / validation */
+  --ion-color-danger: #dc3545;      /* erreurs */
+  --ion-color-warning: #ffc107;     /* alertes */
+
+  /* Shadows & glow */
+  --ion-box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  --ion-glow: 0 0 12px rgba(255,204,0,0.35);
+
+  /* Border radius */
+  --ion-border-radius: 18px;
+
+  /* Transitions */
+  --ion-transition-fast: 0.25s ease-in-out;
+  --ion-transition-slow: 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Toolbar */
+ion-toolbar {
+  --background: var(--ion-color-dark);
+  --color: var(--ion-color-light);
+  box-shadow: var(--ion-box-shadow);
+}
+
+/* Tab Bar */
+ion-tab-bar {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-secondary);
+  --color-selected: var(--ion-color-primary);
+  box-shadow: var(--ion-box-shadow);
+}
+
+/* Buttons */
+ion-button {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-light);
+  --border-radius: var(--ion-border-radius);
+  transition: transform var(--ion-transition-fast), box-shadow var(--ion-transition-fast);
+}
+ion-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ion-glow);
+}
+
+/* Cards */
+ion-card {
+  --background: rgba(255, 255, 255, 0.05); /* glass effect */
+  --color: var(--ion-color-light);
+  --box-shadow: var(--ion-box-shadow);
+  border-radius: var(--ion-border-radius);
+  backdrop-filter: blur(12px);
+}
+
+/* Inputs */
+ion-input {
+  --background: var(--ion-color-medium);
+  --color: var(--ion-color-dark);
+  --placeholder-color: var(--ion-color-dark);
+  border-radius: var(--ion-border-radius);
+  padding: 10px 14px;
+  transition: box-shadow var(--ion-transition-fast), transform var(--ion-transition-fast);
+}
+ion-input:focus {
+  box-shadow: 0 0 8px rgba(var(--ion-color-primary-rgb),0.3);
+  transform: translateY(-1px);
+}
+
+/* Lists & Items */
+ion-list, ion-item {
+  --background: var(--ion-color-tertiary);
+  --color: var(--ion-color-light);
+  --border-color: rgba(255,255,255,0.1);
+  border-radius: var(--ion-border-radius);
+  margin-bottom: 8px;
+  transition: background var(--ion-transition-fast);
+}
+ion-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* FAB */
+ion-fab {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-light);
+  box-shadow: var(--ion-glow);
+}
+
+/* Badges */
+ion-badge {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-light);
+  font-weight: 700;
+}
+
+/* Segments */
+ion-segment {
+  --background: var(--ion-color-tertiary);
+  --color: var(--ion-color-light);
+  --indicator-color: var(--ion-color-primary);
+}
+ion-segment-button {
+  --background: var(--ion-color-medium);
+  --color: var(--ion-color-dark);
+  --color-activated: var(--ion-color-primary);
+  border-radius: var(--ion-border-radius);
+}
+
+/* Toggles */
+ion-toggle {
+  --background: var(--ion-color-medium);
+  --handle-background: var(--ion-color-primary);
+}
+
+/* Checkbox & Radio */
+ion-checkbox, ion-radio {
+  --background: var(--ion-color-light);
+  --checkmark-color: var(--ion-color-primary);
+  --mark-color: var(--ion-color-primary);
+}
+
+/* Toasts / alerts */
+ion-toast, ion-alert {
+  --background: var(--ion-color-tertiary);
+  --color: var(--ion-color-light);
+  border-radius: var(--ion-border-radius);
+  box-shadow: var(--ion-box-shadow);
+}
+/* Modals */

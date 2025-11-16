@@ -1,0 +1,48 @@
+<!-- Splash -->
+<div *ngIf="splashVisible" class="screen splash-screen">
+  <img src="img/unnamed-removebg-preview.png" alt="Logo WODI" class="logo-splash">
+  <h1 class="splash-title">WODI</h1>
+</div>
+
+<!-- Login -->
+<main *ngIf="loginVisible" class="screen login-screen">
+  <div class="container">
+    <img src="img/unnamed-removebg-preview.png" alt="Logo WODI" class="logo-login">
+    <h2>Bienvenue sur <span class="accent">WODI</span></h2>
+    <p class="text-secondary mb-4">Commandez, détendez-vous, arrivez.</p>
+
+    <form [formGroup]="loginForm" class="mx-auto" style="max-width: 360px;" (ngSubmit)="login()" autocomplete="off">
+      <div class="input-group mb-3">
+        <select formControlName="country" aria-label="Indicatif pays" class="country-select">
+          <option value="ml" data-code="+223">+223</option>
+        </select>
+
+        <input formControlName="phone" type="tel" inputmode="numeric" pattern="[0-9]*"
+               placeholder="Numéro de téléphone" required maxlength="8" aria-required="true">
+      </div>
+
+      <input formControlName="password" type="password" placeholder="Mot de passe" required>
+
+      <div class="btn-wrap">
+        <button type="submit" class="btn primary" [disabled]="loginForm.invalid || btnLoading">
+          <span *ngIf="!btnLoading">Continuer</span>
+          <span *ngIf="btnLoading">Connexion...</span>
+          <svg *ngIf="btnLoading" class="spinner" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <p class="small muted" aria-live="polite">{{ message }}</p>
+
+      <p class="register-text">
+        Pas encore inscrit ? <a href="#" (click)="showToast('Ajouter page d\'inscription (register) à implémenter).', 2500)">Créer un compte</a>
+      </p>
+    </form>
+  </div>
+</main>
+
+<!-- Toast -->
+<div class="toast" *ngIf="toastMessage" role="status" aria-live="polite">
+  {{ toastMessage }}
+</div>
