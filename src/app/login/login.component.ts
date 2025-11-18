@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { NavController } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 export class LoginComponent implements OnInit {
   fb = inject(FormBuilder);
   http = inject(HttpClient);
+  private navCtrl = inject(NavController);
 
   API_ENDPOINT = 'https://g0cpxc.n0c.world/app/wodi/register.php';
 
@@ -31,7 +33,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     // Si userId existant => rediriger directement
     if (localStorage.getItem('userId')) {
-      setTimeout(() => (window.location.href = 'mapsss.html'), 300);
+      setTimeout(() => this.navCtrl.navigateForward('/location'), 800);
     }
 
     // Splash -> Login
@@ -52,7 +54,7 @@ export class LoginComponent implements OnInit {
     this.btnLoading = true;
     this.message = '';
 
-    const { phone, password, country } = this.loginForm.value;
+    const { phone, password, country } = this.loginForm.value as { phone: string; password: string; country: string };
     const payload = { num: phone, code: country, mdp: password };
 
     try {

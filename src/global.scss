@@ -18,6 +18,7 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
+
 /* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
@@ -36,5 +37,69 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 @import './theme/variables.scss';
+@import "leaflet/dist/leaflet.css";
+@import "chart.js/dist/Chart.min.css";
+@import "swiper/swiper-bundle.min.css";
+@import "animate.css/animate.min.css";
+@import "ngx-toastr/toastr.css";
+@import "sweetalert2/src/sweetalert2.scss";
+@import "quill/dist/quill.snow.css";
+@import "quill/dist/quill.bubble.css";
+@import "quill/dist/quill.core.css";
+@import "cropperjs/dist/cropper.css";
+@import "ion-rangeslider/css/ion.rangeSlider.css";
+@import "ion-rangeslider/css/ion.rangeSlider.skinFlat.css";
+@import "nouislider/distribute/nouislider.css";
+@import "video.js/dist/video-js.css";
+@import "videojs-contrib-hls/dist/videojs-contrib-hls.css";
+@import "leaflet-draw/dist/leaflet.draw.css";
+@import "leaflet.markercluster/dist/MarkerCluster.css";
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+@import "leaflet-geosearch/dist/geosearch.css";
+@import "quill-mention/dist/quill.mention.css";
+@import "swiper/modules/navigation/navigation.min.css";
+@import "swiper/modules/pagination/pagination.min.css";
+@import "swiper/modules/scrollbar/scrollbar.min.css";
+@import "swiper/modules/effect-fade/effect-fade.min.css";
+@import "swiper/modules/effect-cube/effect-cube.min.css";
+@import "swiper/modules/effect-flip/effect-flip.min.css";
+@import "swiper/modules/effect-coverflow/effect-coverflow.min.css";
+@import "swiper/modules/effect-creative/effect-creative.min.css";
+@import "swiper/modules/thumbs/thumbs.min.css";
+@import "swiper/modules/lazy/lazy.min.css";
+@import "swiper/modules/free-mode/free-mode.min.css";
+@import "swiper/modules/grid/grid.min.css";
+@import "swiper/modules/autoplay/autoplay.min.css";
+@import "swiper/modules/keyboard/keyboard.min.css";
+@import "swiper/modules/mousewheel/mousewheel.min.css";
+@import "swiper/modules/parallax/parallax.min.css";
+@import "swiper/modules/zoom/zoom.min.css";
+@import "swiper/modules/a11y/a11y.min.css";
+@import "swiper/modules/history/history.min.css";
+@import "swiper/modules/hash-navigation/hash-navigation.min.css";
+@import "swiper/modules/controller/controller.min.css";
+@import "swiper/modules/virtual/virtual.min.css";
+@import "swiper/modules/scrollbar/scrollbar.min.css";
+@import "swiper/modules/pagination/pagination.min.css";
+@import "swiper/modules/navigation/navigation.min.css";
+@import "swiper/modules/thumbs/thumbs.min.css";
+@import "swiper/modules/effect-fade/effect-fade.min.css";
+@import "swiper/modules/effect-cube/effect-cube.min.css";
+@import "swiper/modules/effect-flip/effect-flip.min.css";
+@import "swiper/modules/effect-coverflow/effect-coverflow.min.css";
+@import "swiper/modules/effect-creative/effect-creative.min.css";
+@import "swiper/modules/lazy/lazy.min.css";
+@import "swiper/modules/free-mode/free-mode.min.css";
+@import "swiper/modules/grid/grid.min.css";
+@import "swiper/modules/autoplay/autoplay.min.css";
+@import "swiper/modules/keyboard/keyboard.min.css";
+@import "swiper/modules/mousewheel/mousewheel.min.css";
+@import "swiper/modules/parallax/parallax.min.css";
+@import "swiper/modules/zoom/zoom.min.css";
+@import "swiper/modules/a11y/a11y.min.css";
+@import "swiper/modules/history/history.min.css";
+@import "swiper/modules/hash-navigation/hash-navigation.min.css";
+@import "swiper/modules/controller/controller.min.css";
+@import "swiper/modules/virtual/virtual.min.css";
 
 

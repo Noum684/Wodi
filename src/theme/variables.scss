@@ -5,6 +5,7 @@
   --ion-color-primary: #ffcc00;    /* Jaune signature */
   --ion-color-primary-rgb: 255, 204, 0;
 
+
   --ion-color-secondary: #0a0a0a;  /* Noir profond */
   --ion-color-light: #ffffff;       /* Blanc pur */
   --ion-color-medium: #e5e5e5;      /* Gris urbain */
@@ -13,17 +14,22 @@
   --ion-color-success: #28a745;     /* succès / validation */
   --ion-color-danger: #dc3545;      /* erreurs */
   --ion-color-warning: #ffc107;     /* alertes */
+  --ion-color-info: #17a2b8;        /* informations */
+
 
   /* Shadows & glow */
   --ion-box-shadow: 0 8px 24px rgba(0,0,0,0.2);
   --ion-glow: 0 0 12px rgba(255,204,0,0.35);
 
+
   /* Border radius */
   --ion-border-radius: 18px;
+
 
   /* Transitions */
   --ion-transition-fast: 0.25s ease-in-out;
   --ion-transition-slow: 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+
 }
 
 /* Toolbar */
@@ -31,6 +37,7 @@ ion-toolbar {
   --background: var(--ion-color-dark);
   --color: var(--ion-color-light);
   box-shadow: var(--ion-box-shadow);
+
 }
 
 /* Tab Bar */
@@ -39,6 +46,7 @@ ion-tab-bar {
   --color: var(--ion-color-secondary);
   --color-selected: var(--ion-color-primary);
   box-shadow: var(--ion-box-shadow);
+  
 }
 
 /* Buttons */
@@ -70,6 +78,7 @@ ion-input {
   border-radius: var(--ion-border-radius);
   padding: 10px 14px;
   transition: box-shadow var(--ion-transition-fast), transform var(--ion-transition-fast);
+
 }
 ion-input:focus {
   box-shadow: 0 0 8px rgba(var(--ion-color-primary-rgb),0.3);

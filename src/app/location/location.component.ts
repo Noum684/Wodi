@@ -115,6 +115,6 @@ export class LocationPage implements OnInit {
 
   validateRide() {
     this.showModal = false;
-    this.router.navigate(['/paiement']);
+    this.router.navigate(['/payment']);
   }
 }

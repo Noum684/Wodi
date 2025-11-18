@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/location" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Paiement</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content payment-page">
+
+  <h3 class="page-title">Sélectionner un moyen de paiement</h3>
+
+  <ion-list>
+    <ion-radio-group [(ngModel)]="selectedPayment" class="payment-group">
+
+      <ion-item class="payment-item" *ngFor="let pay of paymentMethods">
+        <ion-label class="ion-text-wrap">
+          <img [src]="pay.img" alt="{{pay.label}}" class="payment-img"/>
+          <div class="payment-info">
+            <h5>{{ pay.label }}</h5>
+            <p>{{ pay.description }}</p>
+          </div>
+        </ion-label>
+        <ion-radio slot="start" [value]="pay.value"></ion-radio>
+      </ion-item>
+
+    </ion-radio-group>
+  </ion-list>
+
+  <div class="ion-margin-top payment-footer">
+    <h3 class="total-price">Total: {{ price }} FCFA</h3>
+
+    <ion-button expand="block" color="success" *ngIf="selectedPayment==='cash'" (click)="payCash()">
+      Valider le paiement à la livraison
+    </ion-button>
+
+    <ion-button expand="block" color="success" *ngIf="selectedPayment==='mobile'" id="mobilePayBtn">
+      Valider Mobile Money
+    </ion-button>
+
+    <ion-button expand="block" color="success" *ngIf="selectedPayment==='bank'" (click)="payBank()">
+      Valider Carte Bancaire
+    </ion-button>
+  </div>
+
+</ion-content>

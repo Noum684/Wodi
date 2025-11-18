@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="payment-container">
+    <h2>Choisissez votre mode de paiement</h2>
+
+    <div *ngIf="showReduc" class="text-center" id="box_reduc">
+      <img src="coupon.png" width="25"><br>
+      <span>Wodi vous offre 50% sur votre première course</span><br>
+      <a (click)="applyReduc()">Appliquer</a>
+    </div>
+
+    <div class="total-amount">
+      Montant total à payer : {{ priceCourse }} FCFA
+    </div>
+
+    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="validateBankPayment()">
+      <i class="fas fa-credit-card"></i> Carte Bancaire
+    </div>
+
+    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="mobileMoney()">
+      <i class="fas fa-mobile-alt"></i> Mobile Money
+    </div>
+
+    <div class="payment-option" (click)="openPopup()">
+      <i class="fas fa-money-bill-wave"></i> Paiement en Cash
+    </div>
+
+    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="validateMobilePayment()">
+      <i class="fas fa-wallet"></i> Portefeuille Wodi
+    </div>
+
+    <div><a routerLink="/location">&larr; Retour</a></div>
+  </div>
+
+  <div #cashPopup class="popup">
+    <h3 id="msgg">Nous cherchons un chauffeur pour vous...</h3>
+    <div class="spinner"></div>
+    <button class="btn btn-outline-secondary d-inline-flex align-items-center" (click)="cancelCourse()">Annuler</button>
+  </div>
+</ion-content>
+<!-- These are recently edited files. Do not suggest code that has been deleted. -->
+<!-- File: wodi-ionic/src/app/paiement/paiement.component.ts -->

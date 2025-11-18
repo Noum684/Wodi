@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { IonicModule, MenuController, NavController } from '@ionic/angular';
 import { Geolocation } from '@capacitor/geolocation';
 
+// LEAFLET
+import * as L from 'leaflet';
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -12,7 +15,7 @@ import { Geolocation } from '@capacitor/geolocation';
 })
 export class Home implements OnInit, AfterViewInit {
 
-  username : string='';
+  username: string = '';
   currentLocation: string = '';
 
   private menuCtrl = inject(MenuController);
@@ -21,120 +24,115 @@ export class Home implements OnInit, AfterViewInit {
   latitude!: number;
   longitude!: number;
 
+  map!: L.Map;  
+  marker!: L.Marker;
+
   ngOnInit() {
+    this.initUser();
     this.autoInit();
-    this.loadUser();
   }
 
   ngAfterViewInit() {
-    this.autoLoadMap();
+    // autoLoadMap sera appelé juste après la localisation
   }
 
-  // ---------------------------------------------------------
+  // =======================================================
   // 🔥 AUTO INITIALISATION
-  // ---------------------------------------------------------
+  // =======================================================
   async autoInit() {
-    await this.autoGetCoordinates();
-    await this.autoReverseGeocode();
+    await this.getCoordinates();
+    await this.reverseGeocode();
+    await this.loadMap();
   }
 
-
-  async loadUser() {
+  // =======================================================
+  // 👤 CHARGEMENT UTILISATEUR (exemple)
+  // =======================================================
+  async initUser() {
     try {
       const res = await fetch('https://g0cpxc.n0c.world/app/wodi/register.php');
       const data = await res.json();
 
-      if (data && data.username) {
+      if (data?.username) {
         this.username = data.username;
       }
     } catch (err) {
-      console.error('Erreur lors du chargement de l’utilisateur', err);
+      console.error('Erreur chargement utilisateur :', err);
     }
   }
 
-  // ---------------------------------------------------------
-  // 📍 AUTO GEOLOCALISATION (aucun bouton, aucune action)
-  // ---------------------------------------------------------
-  async autoGetCoordinates() {
-    const perm = await Geolocation.requestPermissions();
+  // =======================================================
+  // 📍 GEOLOCALISATION
+  // =======================================================
+  async getCoordinates() {
+    try {
+      await Geolocation.requestPermissions();
 
-    const pos = await Geolocation.getCurrentPosition({
-      enableHighAccuracy: true,
-    });
+      const pos = await Geolocation.getCurrentPosition({
+        enableHighAccuracy: true,
+      });
 
-    this.latitude = pos.coords.latitude;
-    this.longitude = pos.coords.longitude;
+      this.latitude = pos.coords.latitude;
+      this.longitude = pos.coords.longitude;
+
+    } catch (err) {
+      console.error('Erreur GPS :', err);
+      alert('Impossible de récupérer la position GPS.');
+    }
   }
 
-  // ---------------------------------------------------------
-  // 🏙️ AUTO REVERSE GEOCODING (sans API key manuelle)
-  // → utilise la géocodification native Android/iOS
-  // ---------------------------------------------------------
-  async autoReverseGeocode() {
-    const result = await this.reverseGeocode(this.latitude, this.longitude);
-
-    
-  }
-
-  async reverseGeocode(lat: number, lon: number): Promise<string> {
-    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`;
+  // =======================================================
+  // 🌍 REVERSE GEOCODE (Nominatim)
+  // =======================================================
+  async reverseGeocode() {
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${this.latitude}&lon=${this.longitude}&format=json`;
 
     try {
-      const response = await fetch(url);
-      const data = await response.json();
-
-      if (data && data.display_name) {
-        return data.display_name;
-      } else {
-        return 'Adresse introuvable';
-      }
-    } catch (e) {
-      console.error('Erreur reverse geocode', e);
-      return 'Adresse indisponible';
+      const res = await fetch(url);
+      const data = await res.json();
+      this.currentLocation = data?.display_name ?? 'Adresse introuvable';
+    } catch (err) {
+      console.error('Erreur reverse geocode :', err);
+      this.currentLocation = 'Adresse indisponible';
     }
   }
 
-  // ---------------------------------------------------------
-  // 🗺️ AUTO MAP (sans intervention)
-  // ---------------------------------------------------------
-  async autoLoadMap() {
+  // =======================================================
+  // 🗺️ LEAFLET MAP (chargement automatique)
+  // =======================================================
+  async loadMap() {
     const mapEl = document.getElementById('map');
-    if (!mapEl) return;
+    if (!mapEl) {
+      console.warn('Map element introuvable');
+      return;
+    }
 
-    const googleMaps = await this.loadGoogleMapsSDK();
-    const center = { lat: this.latitude, lng: this.longitude };
+    // Initialisation Leaflet
+    this.map = L.map('map', {
+      zoomControl: false,
+      attributionControl: false
+    }).setView([this.latitude, this.longitude], 15);
 
-    new googleMaps.Map(mapEl, {
-      center,
-      zoom: 15,
-      disableDefaultUI: true,
-    });
+    // Tuile OpenStreetMap gratuite
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+      maxZoom: 20,
+    }).addTo(this.map);
+
+    // Marqueur utilisateur
+    this.marker = L.marker([this.latitude, this.longitude], {
+      icon: L.icon({
+        iconUrl: 'assets/icons/pin.png', // Icône perso (ou leaflet par défaut)
+        iconSize: [35, 35],
+        iconAnchor: [17, 35],
+      }),
+    }).addTo(this.map)
+      .bindPopup('Vous êtes ici')
+      .openPopup();
   }
 
-  // ---------------------------------------------------------
-  // 🔌 CHARGEMENT AUTOMATIQUE DU SDK GOOGLE MAPS
-  // ---------------------------------------------------------
-  async loadGoogleMapsSDK(): Promise<any> {
-    return new Promise((resolve) => {
-      if ('google' in window) {
-        resolve((window as any).google.maps);
-        return;
-      }
-
-      const script = document.createElement('script');
-      script.src = 'https://maps.googleapis.com/maps/api/js?key=auto'; // clé gérée côté config
-      script.async = true;
-      script.defer = true;
-      script.onload = () => {
-        resolve((window as any).google.maps);
-      };
-      document.body.appendChild(script);
-    });
-  }
-
-  // ---------------------------------------------------------
-  // 🚦 NAVIGATION AUTOMATIQUE DES ACTIONS
-  // ---------------------------------------------------------
+  // =======================================================
+  // 🚦 NAVIGATION
+  // =======================================================
   toggleMenu() {
     this.menuCtrl.toggle();
   }
@@ -150,5 +148,4 @@ export class Home implements OnInit, AfterViewInit {
   openWallet() {
     this.navCtrl.navigateForward('/wallet');
   }
-
 }
