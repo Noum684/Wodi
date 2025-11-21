@@ -1,41 +1,99 @@
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div class="payment-container">
-    <h2>Choisissez votre mode de paiement</h2>
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/location" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Paiement</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-    <div *ngIf="showReduc" class="text-center" id="box_reduc">
-      <img src="coupon.png" width="25"><br>
-      <span>Wodi vous offre 50% sur votre première course</span><br>
-      <a (click)="applyReduc()">Appliquer</a>
+<ion-content class="home-content payment-page" [class.dark]="isDark">
+<div class="fullscreen-loader" *ngIf="showFullLoader">
+    <div class="loader-inner">
+      <div #lottieLoader class="lottie-loader hidden"></div>
+      <!-- <div class="loader-text">Chargement…</div> -->
     </div>
-
-    <div class="total-amount">
-      Montant total à payer : {{ priceCourse }} FCFA
-    </div>
-
-    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="validateBankPayment()">
-      <i class="fas fa-credit-card"></i> Carte Bancaire
-    </div>
-
-    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="mobileMoney()">
-      <i class="fas fa-mobile-alt"></i> Mobile Money
-    </div>
-
-    <div class="payment-option" (click)="openPopup()">
-      <i class="fas fa-money-bill-wave"></i> Paiement en Cash
-    </div>
-
-    <div *ngIf="!hidePaymentOptions" class="payment-option" (click)="validateMobilePayment()">
-      <i class="fas fa-wallet"></i> Portefeuille Wodi
-    </div>
-
-    <div><a routerLink="/location">&larr; Retour</a></div>
   </div>
 
+  <h3 class="page-title">Sélectionner un moyen de paiement</h3>
+
+  <!-- 🎁 Réduction -->
+  <div *ngIf="showReduc" class="text-center" id="box_reduc">
+    <img src="/wodi-ionic/src/assets/img/Coupon.png" width="25" /><br>
+    <span>Wodi vous offre 50% sur votre première course</span><br>
+    <a (click)="applyReduc()">Appliquer</a>
+
+  </div>
+
+  <!-- 💰 Total -->
+  <div class="total-amount">
+    Montant total à payer : <strong>{{ priceCourse }} FCFA</strong>
+  </div>
+
+  <!-- 🎯 Options de paiement -->
+  <ion-list>
+    <ion-radio-group [(ngModel)]="selectedPayment" class="payment-group">
+
+      <ion-item class="payment-item" *ngFor="let pay of paymentMethods">
+        <ion-label class="ion-text-wrap">
+          <img [src]="pay.img" alt="{{pay.label}}" class="payment-img"/>
+          <div class="payment-info">
+            <h5>{{ pay.label }}</h5>
+            <p>{{ pay.description }}</p>
+          </div>
+        </ion-label>
+        <ion-radio slot="start" [value]="pay.value"></ion-radio>
+      </ion-item>
+
+    </ion-radio-group>
+  </ion-list>
+
+  <div class="payment-footer ion-margin-top">
+
+    <!-- Banque -->
+    <ion-button expand="block" color="success"
+                *ngIf="selectedPayment==='bank' && !hidePaymentOptions"
+                (click)="validateBankPayment()">
+      Valider le paiement par carte bancaire
+    </ion-button>
+
+    <!-- Mobile Money -->
+    <ion-button expand="block" color="success"
+                *ngIf="selectedPayment==='mobile' && !hidePaymentOptions"
+                (click)="mobileMoney()">
+      Valider Mobile Money
+    </ion-button>
+
+    <!-- Cash -->
+    <ion-button expand="block" color="warning"
+                *ngIf="selectedPayment==='cash'"
+                (click)="payCash()">
+      Paiement à la livraison
+    </ion-button>
+
+  </div>
+
+  <!-- 🔙 Retour -->
+  <div class="back-link">
+    <a routerLink="/location">&larr; Retour</a>
+  </div>
+
+  <!-- 🔄 Popup de recherche -->
   <div #cashPopup class="popup">
+     <div class="popup-lottie" #lottieSuccess></div>
     <h3 id="msgg">Nous cherchons un chauffeur pour vous...</h3>
-    <div class="spinner"></div>
-    <button class="btn btn-outline-secondary d-inline-flex align-items-center" (click)="cancelCourse()">Annuler</button>
+    <div class="spinner">
+      <div class="double-bounce1"> </div>
+      <div class="double-bounce2"></div>
+
+    </div>
+
+    <div class="popup-actions">
+      <ion-button fill="outline" color="danger"
+              (click)="cancelCourse()">
+        Annuler
+      </ion-button>
+    </div>
   </div>
+
 </ion-content>
-<!-- These are recently edited files. Do not suggest code that has been deleted. -->
-<!-- File: wodi-ionic/src/app/paiement/paiement.component.ts -->

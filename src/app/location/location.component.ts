@@ -5,26 +5,29 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 
-declare const google: any;
-
 @Component({
   selector: 'app-location',
   templateUrl: './location.component.html',
   styleUrls: ['./location.component.scss'],
   imports: [CommonModule, FormsModule, IonicModule],
-  standalone: true
+  standalone: true,
 })
 export class LocationPage implements OnInit {
-  map: any;
-  directionsService: any;
-  directionsRenderer: any;
-  endAutocomplete: any;
-  startPosition: any;
 
-  distance: number = 0;
-  duration: string = '';
-  price: number = 0;
+  // --- Positions ---
+  startPosition: any;
+  endPosition: any;
+
+  // --- Autocomplete ---
+  searchText = '';
+  suggestions: any[] = [];
+
+  // --- Résultats itinéraire ---
+  distance = 0;
+  duration = 0;
+  price = 0;
   showModal = false;
+
   selectedTransport = 'moto';
 
   transports = [
@@ -34,85 +37,94 @@ export class LocationPage implements OnInit {
     { value: 'confort', label: 'Confort', icon: 'assets/icons/confort.png', pricePerKm: 350 }
   ];
 
-  constructor(private locationService: LocationService, private router: Router) {}
+  constructor(
+    private locationService: LocationService,
+    private router: Router
+  ) {}
 
-  ngOnInit() {
-    this.initMap();
-  }
-
-  async initMap() {
-    this.directionsService = new google.maps.DirectionsService();
-    this.directionsRenderer = new google.maps.DirectionsRenderer();
-
+  async ngOnInit() {
+    // 1️⃣ Récupérer géoloc
     const coords = await this.locationService.getCurrentCoords();
-    this.startPosition = { lat: coords.lat, lng: coords.lng };
+    this.startPosition = coords;
 
-    this.map = new google.maps.Map(document.getElementById('map'), {
-      center: this.startPosition,
-      zoom: 13
-    });
-    this.directionsRenderer.setMap(this.map);
-
-    new google.maps.Marker({
-      position: this.startPosition,
-      map: this.map,
-      title: 'Votre position actuelle'
-    });
-
-    const startInput = document.getElementById('start') as HTMLInputElement;
-    startInput.value = 'Votre position actuelle';
-    const endInput = document.getElementById('end') as HTMLInputElement;
-    this.endAutocomplete = new google.maps.places.Autocomplete(endInput);
+    // 2️⃣ Charger la carte
+    setTimeout(() => {
+      this.locationService.initMap(coords.lat, coords.lng, 'map');
+    }, 100);
   }
 
-  calculateRoute() {
-    const endPlace = this.endAutocomplete.getPlace();
+  // ---------------------------------------------------------
+  // 🔍 Autocomplete adresse
+  // ---------------------------------------------------------
+  async searchAddress() {
+    if (this.searchText.trim().length < 2) {
+      this.suggestions = [];
+      return;
+    }
+    this.suggestions = await this.locationService.searchAddress(this.searchText);
+  }
 
-    if (!endPlace || !this.startPosition) {
-      alert('Veuillez saisir un point d’arrivée valide.');
+  // ---------------------------------------------------------
+  // 📌 Choisir l'adresse dans la liste
+  // ---------------------------------------------------------
+  selectAddress(item: any) {
+    this.searchText = item.label;
+    this.endPosition = { lat: item.lat, lng: item.lng };
+    this.suggestions = [];
+  }
+
+  // ---------------------------------------------------------
+  // 🛣️ Calcul d'itinéraire
+  // ---------------------------------------------------------
+  async calculateRoute() {
+    if (!this.endPosition) {
+      alert("Veuillez choisir un point d'arrivée.");
       return;
     }
 
-    this.directionsService.route(
-      {
-        origin: this.startPosition,
-        destination: endPlace.geometry.location,
-        travelMode: google.maps.TravelMode.DRIVING
-      },
-      (response: any, status: string) => {
-        if (status === 'OK') {
-          this.directionsRenderer.setDirections(response);
-          const route = response.routes[0].legs[0];
-          this.distance = route.distance.value / 1000;
-          this.duration = route.duration.text;
-          this.updatePrice();
-          this.showModal = true;
+    const route = await this.locationService.getRoute(this.startPosition, this.endPosition);
 
-          // Sauvegarde
-          localStorage.setItem('pointA', `${this.startPosition.lng},${this.startPosition.lat}`);
-          localStorage.setItem('pointB', `${endPlace.geometry.location.lng()},${endPlace.geometry.location.lat()}`);
-          localStorage.setItem('distanceTrajet', this.distance.toFixed(2));
-          localStorage.setItem('tempsTrajet', this.duration);
-        } else {
-          alert('Erreur: ' + status);
-        }
-      }
-    );
+    this.distance = Number(route.distance.toFixed(2)); // KM
+    this.duration = Math.round(route.duration); // Minutes
+
+    // Afficher l'itinéraire sur la map
+    this.locationService.showRoute(route.geometry);
+
+    // Calcul du prix
+    this.updatePrice();
+
+    this.showModal = true;
+
+    // 🔥 Sauvegarde LocalStorage
+    localStorage.setItem('pointA', `${this.startPosition.lng},${this.startPosition.lat}`);
+    localStorage.setItem('pointB', `${this.endPosition.lng},${this.endPosition.lat}`);
+    localStorage.setItem('distanceTrajet', this.distance.toString());
+    localStorage.setItem('tempsTrajet', this.duration.toString());
   }
 
+  // ---------------------------------------------------------
+  // 💰 Mise à jour prix selon le transport
+  // ---------------------------------------------------------
   updatePrice() {
     const selected = this.transports.find(t => t.value === this.selectedTransport);
     if (selected) {
       this.price = Math.round(this.distance * selected.pricePerKm);
+
       localStorage.setItem('priceCourse', this.price.toString());
       localStorage.setItem('typeTransport', this.selectedTransport);
     }
   }
 
+  // ---------------------------------------------------------
+  // ❌ Fermer Modal
+  // ---------------------------------------------------------
   closeModal() {
     this.showModal = false;
   }
 
+  // ---------------------------------------------------------
+  // ✔ Valider la course
+  // ---------------------------------------------------------
   validateRide() {
     this.showModal = false;
     this.router.navigate(['/payment']);

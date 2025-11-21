@@ -1,136 +1,236 @@
-// Variables principales (à adapter avec ton variables.scss)
-$primary-color: #00ae65;
-$bg-color: #f4f4f4;
-$text-color: #333;
-$border-radius: 10px;
-$shadow-color: rgba(0, 0, 0, 0.1);
+:root {
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #6b7280;
+  --accent: #00ae65; // wodi green
+  --surface: #f1f5f9;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
 
-ion-content {
-  --background: $bg-color;
+[data-theme='dark'], .dark {
+  --bg: #0b1020;
+  --card: #0f1724;
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --accent: #2bd38a;
+  --surface: #071025;
+  --shadow: none;
+}
 
-  .payment-container {
-    background-color: #fff;
-    padding: 2rem;
-    border-radius: $border-radius;
-    box-shadow: 0 4px 12px $shadow-color;
-    text-align: center;
-    max-width: 400px;
-    margin: 2rem auto;
-    
+.payment-page {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  padding-top: 12px;
+  padding-bottom: 20px;
 
-    h2 {
-      margin-bottom: 1.5rem;
-      color: $text-color;
-      font-weight: 600;
-    }
 
-    .total-amount {
-      font-size: 1.2rem;
-      color: $primary-color;
-      font-weight: bold;
-      margin-bottom: 1.5rem;
-    }
+  .page-title {
+    font-size: 1.05rem;
+    margin: 18px 18px 6px;
+    color: var(--text);
 
-    .payment-option {
-      background-color: $primary-color;
-      color: #fff;
-      padding: 1rem;
-      margin: 0.5rem 0;
-      border-radius: $border-radius / 1.5;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 500;
-      transition: all 0.3s ease;
+  }
 
-      i {
-        margin-right: 0.5rem;
-      }
+  .payment-panel {
+    margin: 12px 16px 30px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
 
-      &:hover {
-        background-color: darken($primary-color, 8%);
-      }
-    }
+  }
 
-    a {
-      color: $primary-color;
-      text-decoration: none;
-      font-weight: 500;
+  .box-reduc {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:10px;
+    background: linear-gradient(90deg, rgba(0,174,101,0.06), rgba(0,174,101,0.02));
+    border-radius:10px;
+    margin-bottom:10px;
 
-      &:hover {
-        text-decoration: underline;
-      }
-    }
 
-    #box_reduc {
-      background-color: lighten($primary-color, 40%);
-      padding: 1rem;
-      border-radius: $border-radius / 1.5;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-
-      img {
-        margin-bottom: 0.3rem;
-      }
-
-      a {
-        cursor: pointer;
-        font-weight: 600;
-      }
+    img { width:28px; height:28px; }
+    strong { display:block; color:var(--text); }
+    a { color:var(--accent); font-weight:600; cursor:pointer; margin-top:4px; display:inline-block;
     }
   }
 
-  // Popup style
+  .payment-group { display:block; 
+    margin-top:10px;
+    margin-bottom:6px;
+    font-weight:600;
+    color:var(--muted);
+    font-size:0. nine rem;
+  } 
+
+
+  .payment-item {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.01));
+
+    &:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(16,24,40,0.06);
+      background: linear-gradient(180deg, rgba(0,174,101,0.04), rgba(0,174,101,0.01));
+      
+    }
+
+
+    .radio-custom {
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      border:2px solid var(--surface);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: transparent;
+      transition: all .18s ease;
+
+
+      .dot {
+        width:10px; height:10px; border-radius:50%; transform:scale(0); transition: transform .18s ease;
+        background: var(--accent);
+
+      }
+      &.checked {
+        border-color: var(--accent);
+        background: rgba(0,174,101,0.06);
+
+        .dot { transform: scale(1); }
+
+      }
+    }
+
+    .payment-img {
+      width:44px; height:44px; object-fit:contain; border-radius:8px;
+      background: var(--surface); padding:6px;
+
+    }
+
+    .payment-info {
+      flex:1;
+      display:flex; 
+      flex-direction:column;
+      justify-content:center;
+
+      h5 { margin:0; font-size:0.95rem; color:var(--text); }
+      p { margin:4px 0 0; color:var(--muted); font-size:0.78rem; }
+
+    }
+
+    ion-radio { --color: var(--accent); }
+
+  }
+
+  .total-amount {
+    margin: 12px 6px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    strong { color: var(--text); margin-left:8px; }
+
+  }
+
+  .actions {
+    margin: 14px;
+    .btn-back { margin-top:8px; color:var(--muted); }
+    .btn-pay {
+      width:100%;
+      --background: var(--accent);
+      --color: var(--card);
+      font-weight:600;
+      border-radius:10px;
+      padding:12px 0;
+      box-shadow: 0 8px 22px rgba(0,174,101,0.18);
+    }
+
+  }
+
+  /* popup bottom */
   .popup {
     position: fixed;
-    bottom: -100%;
-    left: 0;
-    right: 0;
-    background-color: #fff;
-    padding: 1.5rem;
-    border-top-left-radius: $border-radius * 2;
-    border-top-right-radius: $border-radius * 2;
-    box-shadow: 0 -4px 12px $shadow-color;
-    text-align: center;
-    transition: bottom 0.4s ease;
-    z-index: 1000;
+    left: 12px; right: 12px; bottom: 18px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+    transform: translateY(110%);
+    transition: transform .28s cubic-bezier(.2,.9,.3,1);
+    &.active { transform: translateY(0%); }
 
-    &.active {
-      bottom: 0;
-    }
+    .popup-inner { display:flex; gap:10px; align-items:center; }
 
-    h3 {
-      font-size: 1.2rem;
-      color: $text-color;
-      margin-bottom: 1rem;
-    }
+    .popup-lottie { width:56px; height:56px; }
 
-    .spinner {
-      border: 4px solid #f3f3f3;
-      border-radius: 50%;
-      border-top: 4px solid $primary-color;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
-      margin: 1.5rem auto;
-    }
+    .spinner.small { width:20px; height:20px; border-radius:50%; border:3px solid rgba(0,0,0,0.06); border-top-color:var(--accent); animation: spin 1s linear infinite; }
 
-    button {
-      margin-top: 1rem;
-      width: 100%;
-      color: $primary-color;
-      border-color: $primary-color;
-
-      &:hover {
-        background-color: $primary-color;
-        color: #fff;
-      }
-    }
+    .driver-card { display:flex; gap:10px; align-items:center; margin-top:10px; }
+    .driver-photo { width:56px; height:56px; border-radius:10px; object-fit:cover; }
+    .driver-info { .name { font-weight:700; } .car, .contact { color:var(--muted); font-size:.85rem; } .eta { margin-top:6px; } }
   }
 
- @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+
+/* Fullscreen loader overlay */
+.fullscreen-loader {
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(2,6,23,0.45);
+  z-index: 9999;
+
+  .loader-inner {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+    box-shadow: 0 12px 32px rgba(2,6,23,0.18);
+    min-width: 200px;
+  }
+
+  .lottie-loader { width:120px; height:120px;
+    position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.4);
+  z-index: 9999;
+  transition: 0.3s ease;
+
+    &.hidden {  opacity: 0;
+  pointer-events: none;
+ }
+  }
+  .loader-text { color:var(--muted); font-weight:600; }
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --ion-background-color: #0a0a0a;
+    --text-color: #eaeaea;
+  }
+  .payment-container,
+  .payment-page {
+    color: #eaeaea;
+  }
+  ion-item {
+    --background: #111;
+    --color: #eaeaea;
   }
 }

@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Information de compte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="intro">
+    <p class="text-muted">Veuillez compléter vos informations de compte</p>
+  </div>
+
+  <ion-card class="form-card">
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-input
+          placeholder="Votre prénom"
+          [(ngModel)]="prenom"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-input
+          placeholder="Votre nom"
+          [(ngModel)]="nom"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <p *ngIf="message" class="error-msg">{{ message }}</p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <div class="footer-btn">
+    <ion-button
+      expand="block"
+      color="success"
+      shape="round"
+      (click)="submit()">
+      Continuer
+    </ion-button>
+
+    <ion-spinner *ngIf="loading" class="loader"></ion-spinner>
+  </div>
+
+</ion-content>

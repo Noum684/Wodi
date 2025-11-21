@@ -1,0 +1,53 @@
+.header-toolbar {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--ion-color-medium);
+}
+
+.form-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+ion-input {
+  --padding-start: 12px;
+  font-size: 16px;
+}
+
+.footer-btn {
+  margin-top: 30px;
+}
+
+.error-msg {
+  color: var(--ion-color-danger);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.loader {
+  display: block;
+  margin: 15px auto;
+}
+
+/* 🌙 Dark Mode auto */
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: #000;
+  }
+  .form-card {
+    background: #111;
+    color: #fff;
+  }
+  .intro p {
+    color: #aaa;
+  }
+}
